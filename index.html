@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A tiny interactive universe: music, games, and one brave question.">
+<title>For You ✨ — an interactive little universe</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="locked">
+
+<!-- ================= INTRO GATE ================= -->
+<div id="intro" role="dialog" aria-modal="true" aria-label="Welcome">
+  <div class="intro-inner">
+    <p class="intro-eyebrow">a tiny universe, hand-built for one person</p>
+    <h1 class="intro-title">This one&rsquo;s for <em>you</em>.</h1>
+    <p class="intro-sub">Music, games, a letter, and one slightly terrifying question.<br>Best with sound on. Take your time in here.</p>
+    <button id="begin-btn" class="btn yes begin">Begin&nbsp;♥</button>
+  </div>
+</div>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+<div id="hearts-layer" aria-hidden="true"></div>
+<div id="cursor-glow" aria-hidden="true"></div>
+<div id="toast" aria-live="polite"></div>
+
+<button id="music-btn" aria-pressed="false" aria-label="Toggle music" title="Toggle music">
+  <span class="eq"><span></span><span></span><span></span><span></span></span>
+  <span class="music-label">music</span>
+</button>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <svg class="moon float-slow" id="moon" viewBox="0 0 200 200" aria-hidden="true" tabindex="0" role="button" aria-label="Click the moon to make a wish">
+    <defs>
+      <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff3d6" stop-opacity="0.55"/>
+        <stop offset="60%" stop-color="#ffe9c4" stop-opacity="0.12"/>
+        <stop offset="100%" stop-color="#ffe9c4" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="moonBody" cx="38%" cy="35%" r="80%">
+        <stop offset="0%" stop-color="#fffdf4"/>
+        <stop offset="70%" stop-color="#ffeec9"/>
+        <stop offset="100%" stop-color="#f5d9a8"/>
+      </radialGradient>
+    </defs>
+    <circle cx="100" cy="100" r="95" fill="url(#moonGlow)"/>
+    <circle cx="100" cy="100" r="52" fill="url(#moonBody)"/>
+    <circle cx="82" cy="88" r="9" fill="#eed3a4" opacity="0.7"/>
+    <circle cx="116" cy="112" r="12" fill="#eed3a4" opacity="0.55"/>
+    <circle cx="110" cy="74" r="6" fill="#eed3a4" opacity="0.6"/>
+    <circle cx="92" cy="124" r="5" fill="#eed3a4" opacity="0.5"/>
+  </svg>
+
+  <div class="hero-inner plx" data-depth="0.012">
+    <p class="eyebrow reveal">a little corner of the universe, just for you</p>
+    <h1 class="title reveal">Hey, you.<br>Yes — <em>you</em>.</h1>
+    <p class="sub reveal">Someone out there built you a whole tiny world.<br>It has games. It has music. It has feelings. Scroll slowly.</p>
+    <div class="scroll-hint reveal" aria-hidden="true">
+      <span class="mouse"><span class="wheel"></span></span>
+      <span class="hint-text">scroll</span>
+    </div>
+  </div>
+
+  <svg class="hill-scene plx" data-depth="0.02" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="hillGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#241543"/>
+        <stop offset="100%" stop-color="#150c2e"/>
+      </linearGradient>
+      <linearGradient id="treeGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#120a26"/>
+        <stop offset="100%" stop-color="#0d0720"/>
+      </linearGradient>
+    </defs>
+    <g fill="url(#treeGrad)">
+      <path d="M170 332 C168 290 166 260 160 238 C170 250 176 268 178 286 C178 252 182 220 196 198 C190 226 186 258 186 290 C192 268 202 250 216 240 C204 262 196 288 192 316 L190 332 Z"/>
+      <ellipse cx="190" cy="170" rx="86" ry="52"/>
+      <ellipse cx="120" cy="196" rx="52" ry="34"/>
+      <ellipse cx="258" cy="198" rx="50" ry="32"/>
+    </g>
+    <g fill="#0e0824">
+      <circle cx="596" cy="236" r="17"/>
+      <path d="M578 258 Q596 246 614 258 L620 330 L572 330 Z"/>
+      <circle cx="640" cy="231" r="16"/>
+      <path d="M624 252 Q640 241 656 252 L663 330 L617 330 Z"/>
+    </g>
+    <g fill="#ff8fb2" opacity="0.9">
+      <path class="beat" d="M620 218 c-2.6-4-9-4-9 1.5 c0 4 5 7.5 9 10 c4-2.5 9-6 9-10 c0-5.5-6.4-5.5-9-1.5z"/>
+    </g>
+    <path d="M0 380 L0 318 Q 260 262 520 306 Q 760 344 940 316 Q 1090 296 1200 312 L1200 380 Z" fill="url(#hillGrad)"/>
+    <g stroke="#2a1a52" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8">
+      <path d="M300 312 q3 -10 6 0"/>
+      <path d="M760 330 q3 -10 6 0"/>
+      <path d="M1000 318 q3 -10 6 0"/>
+      <path d="M120 330 q3 -10 6 0"/>
+    </g>
+  </svg>
+
+  <p class="wish-hint reveal">psst — click the moon to make a wish 🌙</p>
+</header>
+
+<main>
+  <!-- ================= LETTER ================= -->
+  <section class="section" id="letter">
+    <h2 class="reveal">There&rsquo;s a letter for you</h2>
+    <p class="section-sub reveal">It waited all this way. Go on — open it.</p>
+
+    <div class="envelope-wrap reveal">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-expanded="false" aria-label="Open the letter">
+        <div class="envelope-back"></div>
+        <div class="letter-peek"></div>
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-seal">♥</div>
+      </div>
+      <p class="tap-hint" id="tap-hint">tap the envelope</p>
+    </div>
+
+    <div class="paper hidden" id="letter-paper" aria-live="polite">
+      <p id="typewriter"></p><span class="type-caret">|</span>
+    </div>
+  </section>
+
+  <!-- ================= REASONS ================= -->
+  <section class="section" id="reasons">
+    <h2 class="reveal">Six reasons you&rsquo;re kind of magical</h2>
+    <p class="section-sub reveal">Evidence collected over a long time of quietly paying attention.</p>
+
+    <div class="cards">
+      <article class="card glass reveal tilt">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <h3>Your laugh</h3>
+        <p>It should honestly be studied by scientists. Or sampled into a song. Preferably both.</p>
+      </article>
+      <article class="card glass reveal tilt">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 2.5 2 5.5 0 8 -2-2.5-2-5.5 0-8z"/><path d="M5 10c3 .3 5 2.5 5.5 5.5C7.5 15.2 5.4 13 5 10z"/><path d="M19 10c-3 .3-5 2.5-5.5 5.5 3-.3 5.1-2.5 5.5-5.5z"/><path d="M12 13.5V21"/></svg>
+        <h3>Your kindness</h3>
+        <p>You notice people. The quiet ones, the hard days, the tiny things everyone else walks past.</p>
+      </article>
+      <article class="card glass reveal tilt">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 6.2L21 9l-5 4.2 1.6 6.3L12 16l-5.6 3.5L8 13.2 3 9l6.6-.8z"/></svg>
+        <h3>Your mind</h3>
+        <p>The way you see the world is a little sideways, a little sparkly, and completely wonderful.</p>
+      </article>
+      <article class="card glass reveal tilt">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
+        <h3>Your energy</h3>
+        <p>Rooms get warmer when you walk in. I&rsquo;ve checked. Twice. For science.</p>
+      </article>
+      <article class="card glass reveal tilt">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l4 8h-8z"/><path d="M12 3v-1"/><path d="M8 11c-1 3-2 6-2 9h12c0-3-1-6-2-9"/><path d="M10 20v-4M14 20v-4"/></svg>
+        <h3>Your courage</h3>
+        <p>You do scary things anyway, with your chin up. That&rsquo;s basically the dictionary definition of brave.</p>
+      </article>
+      <article class="card glass reveal tilt">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20c-5-3.6-8-6.6-8-10a4.6 4.6 0 0 1 8-3.2A4.6 4.6 0 0 1 20 10c0 3.4-3 6.4-8 10z"/></svg>
+        <h3>You, simply</h3>
+        <p>No footnote, no fine print. You&rsquo;re not a reason — you&rsquo;re the whole reason.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= GAME: CATCH THE HEARTS ================= -->
+  <section class="section" id="catch">
+    <h2 class="reveal">Game: catch the falling hearts</h2>
+    <p class="section-sub reveal">Thirty seconds. Tap every heart you can. Consider it practice for catching feelings.</p>
+    <div class="glass game-card reveal">
+      <div class="catch-hud">
+        <span class="hud-item">score <b id="catch-score">0</b></span>
+        <span class="hud-item">time <b id="catch-time">30</b>s</span>
+        <span class="hud-item">best <b id="catch-best">0</b></span>
+      </div>
+      <div class="catch-stage" id="catch-stage">
+        <canvas id="catch-canvas" height="420"></canvas>
+        <div class="game-overlay" id="catch-overlay">
+          <p class="overlay-title" id="catch-overlay-title">Ready?</p>
+          <p class="overlay-sub" id="catch-overlay-sub">Hearts fall. You tap. That&rsquo;s the whole sport.</p>
+          <button id="catch-start" class="btn yes">Start catching ♥</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GAME: MEMORY ================= -->
+  <section class="section" id="memory">
+    <h2 class="reveal">Game: match the pairs</h2>
+    <p class="section-sub reveal">Eight pairs, hidden. Flip two at a time and remember where the love lives.</p>
+    <div class="glass game-card reveal">
+      <div class="catch-hud">
+        <span class="hud-item">moves <b id="mem-moves">0</b></span>
+        <span class="hud-item">pairs <b id="mem-pairs">0</b>/8</span>
+        <span class="hud-item">best <b id="mem-best">—</b></span>
+      </div>
+      <div id="memory-grid" class="memory-grid"></div>
+      <div class="constellation-controls">
+        <button id="mem-restart" class="btn small ghost">Shuffle &amp; restart</button>
+      </div>
+      <p id="mem-msg" class="game-msg"></p>
+    </div>
+  </section>
+
+  <!-- ================= LOVE-O-METER ================= -->
+  <section class="section" id="meter">
+    <h2 class="reveal">The official love-o-meter&trade;</h2>
+    <p class="section-sub reveal">Scientifically calibrated (by me, just now). Slide it. Be honest.</p>
+    <div class="glass game-card reveal meter-card">
+      <div class="meter-heart" aria-hidden="true">
+        <svg class="heart-outline" viewBox="0 0 24 24"><path d="M12 21c-5.5-4-9-7.3-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 3.7-3.5 7-9 11z"/></svg>
+        <svg class="heart-fill" id="meter-heart-fill" viewBox="0 0 24 24"><path d="M12 21c-5.5-4-9-7.3-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 3.7-3.5 7-9 11z"/></svg>
+      </div>
+      <div class="meter-readout"><b id="meter-percent">0%</b> <span id="meter-msg">…crickets</span></div>
+      <input type="range" id="meter-range" min="0" max="100" value="0" aria-label="Love-o-meter">
+      <p class="meter-caption">drag the slider ↑ — yes, all the way to 100 is allowed</p>
+    </div>
+  </section>
+
+  <!-- ================= SCRATCH CARD ================= -->
+  <section class="section" id="scratch">
+    <h2 class="reveal">Scratch card: instant compliments</h2>
+    <p class="section-sub reveal">Scratch the silver away with your mouse or finger. There&rsquo;s always another one underneath.</p>
+    <div class="glass game-card reveal scratch-card">
+      <div class="scratch-wrap" id="scratch-wrap">
+        <div class="scratch-msg" id="scratch-msg"></div>
+        <canvas id="scratch-canvas"></canvas>
+      </div>
+      <p class="tap-hint" id="scratch-hint">scratch here ✦</p>
+      <button id="scratch-reset" class="btn small ghost">Give me another one</button>
+    </div>
+  </section>
+
+  <!-- ================= MAGNET POETRY ================= -->
+  <section class="section" id="poetry">
+    <h2 class="reveal">Fridge poetry, but make it romantic</h2>
+    <p class="section-sub reveal">Drag the words around. Compose something dangerous. I&rsquo;ll pretend I didn&rsquo;t see it.</p>
+    <div class="glass game-card reveal">
+      <div id="poetry-board"></div>
+      <div class="constellation-controls">
+        <button id="poetry-reset" class="btn small ghost">Scatter the words again</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONSTELLATION ================= -->
+  <section class="section" id="constellation">
+    <h2 class="reveal">Draw me a constellation</h2>
+    <p class="section-sub reveal">Tap anywhere in the night to hang a star. Stars remember where you touched.</p>
+
+    <div class="constellation-wrap reveal glass">
+      <canvas id="constellation" height="380"></canvas>
+      <div class="constellation-controls">
+        <button id="heart-shape-btn" class="btn small">Shape it like a heart ♥</button>
+        <button id="clear-stars" class="btn small ghost">Clear the sky</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINALE ================= -->
+  <section class="section finale" id="finale">
+    <h2 class="reveal">One last thing&hellip;</h2>
+    <p class="section-sub reveal">I like you. Like, <em>a lot</em>. So here is the bravest button I have ever made:</p>
+
+    <p class="question reveal" id="question-text">Will you let me take you out sometime?</p>
+
+    <div class="choice reveal" id="choice">
+      <button id="yes-btn" class="btn yes">Yes 💖</button>
+      <button id="no-btn" class="btn ghost">No</button>
+    </div>
+
+    <div id="yes-message" class="yes-message hidden" aria-live="polite">
+      <svg class="big-heart beat" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-5.5-4-9-7.3-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 3.7-3.5 7-9 11z"/></svg>
+      <h3>YAAAY! 💖</h3>
+      <p id="yes-text">Best. Click. Ever.</p>
+      <p class="tiny">Now smile — someone is grinning at their screen because of you.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Made with <span class="heart-beat">♥</span> and a slightly terrifying amount of courage — just for you.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
